@@ -28,22 +28,26 @@
 			? `${$page.url.origin}${$page.url.pathname}`
 			: `https://clientell.daneoleary.com${$page.url.pathname}`
 	);
+
+	// Sandbox title formula: "{Project} Sandbox: {What it is} — Dane O'Leary" (50–60 characters).
+	const title = $derived(
+		data.sandbox ? "ClienTell Sandbox: Client Onboarding Portal — Dane O'Leary" : 'ClienTell'
+	);
+	const description = $derived(
+		data.sandbox
+			? 'Try ClienTell with sample clients and your own private copy. Set up an admin account, build a creative brief, draft a contract, or sign in as a client.'
+			: 'ClienTell keeps client briefs, contracts, and approvals in one place.'
+	);
 </script>
 
 <svelte:head>
 	<link rel="icon" href={favicon} type="image/svg+xml" />
 	<link rel="canonical" href={canonicalUrl} />
-	<meta
-		name="description"
-		content="ClienTell keeps client briefs, contracts, and approvals in one place."
-	/>
+	<meta name="description" content={description} />
 	<meta property="og:type" content="website" />
 	<meta property="og:site_name" content="ClienTell" />
-	<meta property="og:title" content="ClienTell" />
-	<meta
-		property="og:description"
-		content="ClienTell keeps client briefs, contracts, and approvals in one place."
-	/>
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl} />
 	<meta
 		property="og:image"
@@ -54,11 +58,8 @@
 	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content="ClienTell logo on a blurple background" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="ClienTell" />
-	<meta
-		name="twitter:description"
-		content="ClienTell keeps client briefs, contracts, and approvals in one place."
-	/>
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
 	<meta
 		name="twitter:image"
 		content="https://clientell.daneoleary.com/clientell-social-card.png"
@@ -66,7 +67,7 @@
 	<meta name="twitter:image:alt" content="ClienTell logo on a blurple background" />
 	<meta name="theme-color" content="#5340ed" media="(prefers-color-scheme: light)" />
 	<meta name="theme-color" content="#191627" media="(prefers-color-scheme: dark)" />
-	<title>ClienTell</title>
+	<title>{title}</title>
 </svelte:head>
 
 <div class="app-shell site-shell">
