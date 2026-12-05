@@ -44,7 +44,13 @@
 	<link rel="icon" href={favicon} type="image/svg+xml" />
 	<link rel="canonical" href={canonicalUrl} />
 	<meta name="description" content={description} />
-	<meta property="og:type" content="website" />
+	<meta property="og:type" content={data.sandbox ? 'article' : 'website'} />
+	{#if data.sandbox}
+		<!-- The project's date, as on its case study. -->
+		<meta name="author" content="Dane O'Leary" />
+		<meta property="article:published_time" content="2026-11-19T12:00:00Z" />
+		<meta name="publish_date" property="og:publish_date" content="2026-11-19T12:00:00Z" />
+	{/if}
 	<meta property="og:site_name" content="ClienTell" />
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
