@@ -38,6 +38,21 @@
 			? 'Try ClienTell with sample clients and your own private copy. Set up an admin account, build a creative brief, draft a contract, or sign in as a client.'
 			: 'ClienTell keeps client briefs, contracts, and approvals in one place.'
 	);
+
+	// The picture link previews show (1200×630).
+	const socialImage = $derived(
+		data.sandbox
+			? {
+					src: 'https://sandbox.daneoleary.com/clientell/social.jpg',
+					type: 'image/jpeg',
+					alt: 'The ClienTell logo on the front of an open file drawer, with creative briefs, scopes of work, and service agreements coming out of it'
+				}
+			: {
+					src: 'https://clientell.daneoleary.com/clientell-social-card.png',
+					type: 'image/png',
+					alt: 'ClienTell logo on a blurple background'
+				}
+	);
 </script>
 
 <svelte:head>
@@ -55,22 +70,16 @@
 	<meta property="og:title" content={title} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl} />
-	<meta
-		property="og:image"
-		content="https://clientell.daneoleary.com/clientell-social-card.png"
-	/>
-	<meta property="og:image:type" content="image/png" />
+	<meta property="og:image" content={socialImage.src} />
+	<meta property="og:image:type" content={socialImage.type} />
 	<meta property="og:image:width" content="1200" />
 	<meta property="og:image:height" content="630" />
-	<meta property="og:image:alt" content="ClienTell logo on a blurple background" />
+	<meta property="og:image:alt" content={socialImage.alt} />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
-	<meta
-		name="twitter:image"
-		content="https://clientell.daneoleary.com/clientell-social-card.png"
-	/>
-	<meta name="twitter:image:alt" content="ClienTell logo on a blurple background" />
+	<meta name="twitter:image" content={socialImage.src} />
+	<meta name="twitter:image:alt" content={socialImage.alt} />
 	<meta name="theme-color" content="#5340ed" media="(prefers-color-scheme: light)" />
 	<meta name="theme-color" content="#191627" media="(prefers-color-scheme: dark)" />
 	<title>{title}</title>
